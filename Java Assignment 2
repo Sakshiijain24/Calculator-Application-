@@ -1,0 +1,159 @@
+import java.util.Scanner ;
+
+//Calculator class 
+class Calculator
+{
+    //Method to add 2 integers
+    int add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // Method to add two decimal (double) numbers
+    double add(double a, double b)
+    {
+        return a + b;
+    }
+
+    // Method to add three integers
+    int add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+
+    // Method to subtract one integer from another
+    int subtract(int a, int b)
+    {
+        return a - b;
+    }
+
+    //Method to multiply 2 decimals 
+    double multiply(double a, double b)
+    {
+        return a * b;
+    }
+
+    //Method to divide one integer by another 
+    double divide(int a, int b)
+    {
+        if (b == 0)
+        {
+            System.out.println("Error: Cannot divide by zero.");
+            return 0;
+        }
+        return (double) a / b;
+    }
+}
+
+class UserInterface
+{
+    Scanner sc = new Scanner(System.in);
+    Calculator calc = new Calculator();
+
+    //Method to perform addition 
+    void performAddition()
+    {
+        System.out.print("Do you want to add 2 or 3 numbers? ");
+        int count = sc.nextInt();
+
+        if (count == 2)
+        {
+            //For adding 2 numbers 
+            System.out.print("Enter first number: ");
+            double a = sc.nextDouble();
+            System.out.print("Enter second number: ");
+            double b = sc.nextDouble();
+
+            if (a % 1 == 0 && b % 1 == 0)
+            {
+                System.out.println("Result: " + calc.add((int) a, (int) b));
+            } else
+            {
+                System.out.println("Result: " + calc.add(a, b));
+            }
+
+        }
+        else if (count == 3)
+        {
+            //For 3 integers 
+            System.out.print("Enter three integers: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            System.out.println("Result: " + calc.add(a, b, c));
+        }
+        else
+        {
+            System.out.println("Invalid choice.");
+        }
+    }
+
+    //Method to perform subtraction
+    void performSubtraction()
+    {
+        System.out.print("Enter first integer: ");
+        int a = sc.nextInt();
+        System.out.print("Enter second integer: ");
+        int b = sc.nextInt();
+        System.out.println("Result: " + calc.subtract(a, b));
+    }
+
+    //Method to perform multiplication 
+    void performMultiplication()
+    {
+        System.out.print("Enter first number: ");
+        double a = sc.nextDouble();
+        System.out.print("Enter second number: ");
+        double b = sc.nextDouble();
+        System.out.println("Result: " + calc.multiply(a, b));
+    }
+
+    //Method to perform division 
+    void performDivision()
+    {
+        System.out.print("Enter numerator: ");
+        int a = sc.nextInt();
+        System.out.print("Enter denominator: ");
+        int b = sc.nextInt();
+        System.out.println("Result: " + calc.divide(a, b));
+    }
+
+    void mainMenu()
+    {
+        int choice;
+        do
+        {
+            //Display main menu
+            System.out.println("\n--- Calculator Application ---");
+            System.out.println("1. Add Numbers");
+            System.out.println("2. Subtract Numbers");
+            System.out.println("3. Multiply Numbers");
+            System.out.println("4. Divide Numbers");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            //Perform operations based on user's choice 
+            switch (choice)
+            {
+                case 1: performAddition(); break;
+                case 2: performSubtraction(); break;
+                case 3: performMultiplication(); break;
+                case 4: performDivision(); break;
+                case 5: System.out.println("Thank Youu! Exiting...."); break;
+                default: System.out.println("Invalid choice.");
+            }
+        }
+        while (choice != 5);
+    }
+}
+
+//Main class 
+public class CalculatorApp
+{
+    public static void main(String[] args)
+    {
+        UserInterface ui = new UserInterface();
+        ui.mainMenu();
+    }
+}
